@@ -1,6 +1,6 @@
 // HFT Scalping Strategy - Order Book Imbalance Based
-// Single-file implementation with modular, event-driven architecture
-// No external dependencies beyond standard .NET
+// LEGACY: Single-file implementation (kept for reference)
+// New modular implementation is in Data/, Core/, Backtest/, UI/ directories
 
 using System;
 using System.Collections.Generic;
@@ -8,7 +8,7 @@ using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace HftScalpingStrategy
+namespace HftScalpingStrategy.Legacy
 {
     #region Enums and Constants
 

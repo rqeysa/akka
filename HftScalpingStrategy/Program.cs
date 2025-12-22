@@ -1,10 +1,11 @@
 // HFT Scalping Strategy - Main Entry Point
-// Unified CLI for backtest, data generation, and TUI
+// Unified CLI for backtest, data generation, TUI, and web portal
 
 using System;
 using System.Threading.Tasks;
 using HftScalpingStrategy.Backtest;
 using HftScalpingStrategy.Data;
+using HftScalpingStrategy.Portal;
 using HftScalpingStrategy.UI;
 
 namespace HftScalpingStrategy
@@ -13,10 +14,6 @@ namespace HftScalpingStrategy
     {
         public static async Task<int> Main(string[] args)
         {
-            Console.WriteLine("HFT Scalping Strategy v2.0");
-            Console.WriteLine("==========================");
-            Console.WriteLine();
-
             if (args.Length == 0)
             {
                 PrintUsage();
@@ -27,6 +24,11 @@ namespace HftScalpingStrategy
 
             switch (command)
             {
+                case "portal":
+                case "web":
+                case "dashboard":
+                    return await PortalCli.RunAsync(args);
+
                 case "backtest":
                 case "bt":
                     return BacktestCli.Run(args);
@@ -49,8 +51,9 @@ namespace HftScalpingStrategy
                 case "version":
                 case "-v":
                 case "--version":
-                    Console.WriteLine("HFT Scalping Strategy v2.0.0");
+                    Console.WriteLine("HFT Scalping Strategy v2.1.0");
                     Console.WriteLine("Order Book Imbalance-Based Microstructure Trading");
+                    Console.WriteLine("With Web Control Portal");
                     return 0;
 
                 default:
@@ -63,28 +66,34 @@ namespace HftScalpingStrategy
 
         private static void PrintUsage()
         {
-            Console.WriteLine(@"USAGE:
+            Console.WriteLine(@"
+╔══════════════════════════════════════════════════════════════╗
+║         HFT Scalping Strategy - Control System               ║
+╚══════════════════════════════════════════════════════════════╝
+
+USAGE:
   dotnet run -- <command> [options]
 
 COMMANDS:
-  backtest, bt    Run backtest on historical L2 data
-  generate, gen   Generate synthetic L2 data for testing
-  tui, ui, debug  Launch interactive TUI for debugging
-  help            Show this help message
-  version         Show version information
+  portal, web     🌐 Launch web control portal (RECOMMENDED)
+  backtest, bt    📊 Run backtest on historical L2 data
+  generate, gen   🔧 Generate synthetic L2 data for testing
+  tui, debug      🖥️  Launch console TUI for debugging
+  help            ❓ Show this help message
+  version         ℹ️  Show version information
 
-EXAMPLES:
+QUICK START:
+  # Launch the web portal (opens browser)
+  dotnet run -- portal
+
+  # Pre-load data file
+  dotnet run -- portal -d SampleData/medium_10k.csv
+
   # Run backtest
-  dotnet run -- backtest -d data/btcusd_l2.csv -s BTCUSD
+  dotnet run -- backtest -d SampleData/medium_10k.csv
 
-  # Generate sample data
+  # Generate test data
   dotnet run -- generate -o ./SampleData --generate-count 50000
-
-  # Launch TUI debugger
-  dotnet run -- tui -d data/btcusd_l2.csv
-
-  # Show help for backtest command
-  dotnet run -- backtest --help
 
 For detailed options, run: dotnet run -- <command> --help
 ");

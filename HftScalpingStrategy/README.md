@@ -4,11 +4,12 @@ Order book imbalance-based microstructure trading strategy implementation in C#.
 
 ## Features
 
+- **🌐 Web Control Portal**: Full-featured dashboard to control and monitor the bot
 - **Level 2 Order Book Processing**: Snapshot + incremental update handling with gap detection
 - **Deterministic Signal Generation**: BUY_SIDE_AVG / SELL_SIDE_AVG from top 5 and 10 levels
 - **Fixed Exit Rules**: TP = +1 tick, SL = -1 tick, Max Hold = 5 seconds (no exceptions)
 - **Full Backtest Engine**: Replay historical data with comprehensive metrics
-- **Interactive TUI**: Debug visualization of order book, signals, and positions
+- **Interactive TUI**: Console-based debug visualization
 - **No External Dependencies**: Pure .NET implementation
 
 ## Quick Start
@@ -24,6 +25,20 @@ cd HftScalpingStrategy
 dotnet build
 ```
 
+### 🚀 Launch Web Portal (Recommended)
+
+```bash
+dotnet run -- portal
+```
+
+This opens a browser with the full control dashboard where you can:
+- Load data files and start/stop/pause replay
+- View real-time order book (top 10 levels)
+- Monitor signal calculations (top 5 and top 10 averages)
+- Track positions with live P&L and timeout countdown
+- Adjust parameters in real-time
+- View trade history and performance metrics
+
 ### Generate Sample Data
 
 ```bash
@@ -36,7 +51,7 @@ dotnet run -- generate -o ./SampleData --generate-count 50000
 dotnet run -- backtest -d ./SampleData/medium_10k.csv -s BTCUSD
 ```
 
-### Launch TUI Debugger
+### Launch Console TUI
 
 ```bash
 dotnet run -- tui -d ./SampleData/medium_10k.csv
@@ -46,10 +61,42 @@ dotnet run -- tui -d ./SampleData/medium_10k.csv
 
 | Command | Description |
 |---------|-------------|
+| `portal`, `web` | 🌐 Launch web control portal (recommended) |
 | `backtest` | Run backtest on historical L2 data |
 | `generate` | Generate synthetic L2 data for testing |
-| `tui` | Launch interactive TUI debugger |
+| `tui` | Launch console TUI debugger |
 | `help` | Show help message |
+
+## Web Portal Features
+
+The portal provides a comprehensive interface to control and monitor the trading bot:
+
+### Controls Panel (Left)
+- **Data File Selection**: Load CSV/JSONL L2 data files
+- **Playback Controls**: Start, Pause, Stop, Reset
+- **Step Controls**: Step through events (1, 10, 100, 1000)
+- **Progress Slider**: Seek to any point in the data
+- **Replay Speed**: Adjust playback speed (ms between events)
+- **Signal Parameters**: Threshold, top levels, agreement filter
+- **Position Settings**: Size, capital
+
+### Order Book Panel (Center)
+- **Market Info**: Best bid, ask, spread
+- **Order Book Display**: Top 10 bid/ask levels with quantities
+- **Signal Analysis**:
+  - Top 5 and Top 10 BUY_SIDE_AVG / SELL_SIDE_AVG
+  - Imbalance ratios and directions
+  - Agreement status and signal validity
+  - Entry, TP, SL prices
+
+### Metrics Panel (Right)
+- **Current Position**: Side, quantity, entry, TP/SL, unrealized P&L, timeout countdown
+- **Performance Metrics**: Total trades, win rate, P&L, EV, max drawdown
+- **Exit Breakdown**: Take profit, stop loss, timeout counts
+
+### Bottom Panels
+- **Trade History**: Recent trades with entry/exit details
+- **Activity Log**: Real-time log of bot actions
 
 ## L2 Data Format Specification
 
